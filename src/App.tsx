@@ -7,6 +7,7 @@ import { HeaderNav } from './components/HeaderNav';
 import { InteractiveCarHero } from './components/InteractiveCarHero';
 import { LiveTelemetryMarquee } from './components/LiveTelemetryMarquee';
 import { ServicesStorySection } from './components/ServicesStorySection';
+import { MakkahHeatAndMatcher } from './components/MakkahHeatAndMatcher';
 import { BeforeAfterCompare } from './components/BeforeAfterCompare';
 import { CatalogShowcase } from './components/CatalogShowcase';
 import { BookingWizard } from './components/BookingWizard';
@@ -53,6 +54,7 @@ export function App() {
           <InteractiveCarHero />
           <LiveTelemetryMarquee />
           <ServicesStorySection onSelectService={(srv) => setPreselectedService(srv)} />
+          <MakkahHeatAndMatcher onSelectRecommendation={(srv) => setPreselectedService(srv)} />
           <BeforeAfterCompare />
           <CatalogShowcase />
           <BookingWizard preselectedService={preselectedService} />

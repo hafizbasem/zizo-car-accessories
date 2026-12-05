@@ -1,4 +1,5 @@
-import { motion } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   MapPin,
   Phone,
@@ -9,6 +10,7 @@ import {
   MessageCircle,
   CalendarCheck,
   Camera,
+  ArrowUp,
 } from 'lucide-react';
 import { BUSINESS, QUALITY_CHARTER } from '../data/business';
 import { getMakkahOpenStatus } from '../utils/hours';
@@ -16,6 +18,13 @@ import { KineticHeadline } from './MotionPrimitives';
 
 export function QualityAndLocationFooter() {
   const status = getMakkahOpenStatus();
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 520);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <>
@@ -222,12 +231,30 @@ export function QualityAndLocationFooter() {
         </div>
       </section>
 
+      {/* Floating Scroll-to-Top Button */}
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            whileTap={{ scale: 0.92 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="العودة للأعلى"
+            className="fixed bottom-20 sm:bottom-6 left-4 z-40 h-11 w-11 rounded-full glass-panel border border-[#F5B700]/40 text-[#FFD54F] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.6)]"
+          >
+            <ArrowUp className="w-5 h-5" />
+          </motion.button>
+        )}
+      </AnimatePresence>
+
       {/* Sticky Mobile Bottom Thumb Action Bar */}
       <div className="fixed bottom-3 inset-x-3 z-40 sm:hidden">
         <div className="rounded-2xl glass-panel border border-white/15 p-2 shadow-2xl grid grid-cols-3 gap-1.5">
           <a
             href="#booking"
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#F5B700] text-[#07080B] font-display font-extrabold text-xs py-2.5"
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#F5B700] text-[#07080B] font-display font-extrabold text-xs py-2.5 min-h-[42px]"
           >
             <CalendarCheck className="w-4 h-4" />
             <span>احجز موعد</span>
@@ -236,7 +263,7 @@ export function QualityAndLocationFooter() {
             href={`https://wa.me/${BUSINESS.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-bold text-xs py-2.5"
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-bold text-xs py-2.5 min-h-[42px]"
           >
             <MessageCircle className="w-4 h-4" />
             <span>واتساب</span>
@@ -245,7 +272,7 @@ export function QualityAndLocationFooter() {
             href={BUSINESS.mapsDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-white/10 text-white font-bold text-xs py-2.5"
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-white/10 text-white font-bold text-xs py-2.5 min-h-[42px]"
           >
             <Navigation className="w-4 h-4 text-[#FFD54F]" />
             <span>الموقع</span>

@@ -352,12 +352,18 @@ export function BookingWizard({ preselectedService }: { preselectedService: stri
           </AnimatePresence>
 
           {/* Wizard Navigation Buttons */}
-          <div className="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+          <div
+            className={`mt-7 pt-5 border-t border-white/10 flex gap-3 ${
+              step === 4
+                ? 'flex-col-reverse sm:flex-row sm:items-center sm:justify-between'
+                : 'items-center justify-between'
+            }`}
+          >
             {step > 1 ? (
               <button
                 type="button"
                 onClick={() => setStep((s) => s - 1)}
-                className="inline-flex items-center gap-1.5 rounded-2xl bg-white/[0.06] hover:bg-white/10 text-slate-200 font-bold text-sm px-4 py-3 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-white/[0.06] hover:bg-white/10 text-slate-200 font-bold text-sm px-4 py-3 transition-colors min-h-[44px]"
               >
                 <ChevronRight className="w-4 h-4" />
                 <span>السابق</span>
@@ -370,7 +376,7 @@ export function BookingWizard({ preselectedService }: { preselectedService: stri
               <button
                 type="button"
                 onClick={() => setStep((s) => s + 1)}
-                className="inline-flex items-center gap-1.5 rounded-2xl bg-[#F5B700] hover:bg-[#FFD54F] text-[#07080B] font-display font-extrabold text-sm px-6 py-3 transition-colors shadow-[0_0_20px_rgba(245,183,0,0.35)]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-[#F5B700] hover:bg-[#FFD54F] text-[#07080B] font-display font-extrabold text-sm px-6 py-3 transition-colors shadow-[0_0_20px_rgba(245,183,0,0.35)] min-h-[44px]"
               >
                 <span>التالي</span>
                 <ChevronLeft className="w-4 h-4" />
@@ -380,9 +386,9 @@ export function BookingWizard({ preselectedService }: { preselectedService: stri
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-emerald-500 to-emerald-400 text-[#04120B] font-display font-black text-sm sm:text-base px-6 py-3.5 shadow-[0_0_25px_rgba(16,185,129,0.45)] hover:brightness-105 transition-all"
+                className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-emerald-500 to-emerald-400 text-[#04120B] font-display font-black text-sm sm:text-base px-5 py-3.5 shadow-[0_0_25px_rgba(16,185,129,0.45)] hover:brightness-105 transition-all min-h-[48px]"
               >
-                <MessageCircle className="w-5 h-5" />
+                <MessageCircle className="w-5 h-5 shrink-0" />
                 <span>إرسال وحجز الموعد عبر واتساب</span>
               </a>
             )}

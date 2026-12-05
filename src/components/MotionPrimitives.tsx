@@ -20,7 +20,11 @@ export function KineticHeadline({
   immediate?: boolean;
 }) {
   const containerRef = useRef<HTMLSpanElement>(null);
-  const inView = useInView(containerRef, { once: true, amount: 0.05 });
+  const inView = useInView(containerRef, {
+    once: true,
+    amount: 'some',
+    margin: '120px 0px 120px 0px',
+  });
   const words = text.trim().split(/\s+/);
   const shouldReveal = immediate || inView;
 

@@ -8,9 +8,11 @@ import {
   ChevronRight,
   MessageCircle,
   Sparkles,
+  Clock,
 } from 'lucide-react';
 import { BUSINESS, SERVICES } from '../data/business';
 import { KineticHeadline } from './MotionPrimitives';
+import { triggerHaptic } from '../utils/haptics';
 
 const VEHICLE_TYPES = [
   { id: 'سيدان', label: 'سيدان', desc: 'كامري · كورولا · أكورد · ألتيما' },
@@ -62,6 +64,7 @@ export function BookingWizard({ preselectedService }: { preselectedService: stri
   }, [preselectedService]);
 
   const toggleService = (title: string) => {
+    triggerHaptic(8);
     setSelectedServices((prev) => {
       if (prev.includes(title)) {
         return prev.length > 1 ? prev.filter((item) => item !== title) : prev;
@@ -69,6 +72,8 @@ export function BookingWizard({ preselectedService }: { preselectedService: stri
       return [...prev, title];
     });
   };
+
+  const estimatedMinutes = selectedServices.length * 35;
 
   const whatsappMessage = [
     `السلام عليكم ورحمة الله، أرغب بحجز موعد وتجهيز سيارة لدى *${BUSINESS.name}* (مكة المكرمة):`,
@@ -103,10 +108,16 @@ export function BookingWizard({ preselectedService }: { preselectedService: stri
         </div>
 
         <div className="rounded-3xl glass-panel border border-white/15 p-5 sm:p-8 shadow-2xl overflow-hidden">
-          {/* Progress Steps Bar */}
+          {/* Progress Steps Bar + Live Workshop Duration Telemetry */}
           <div className="mb-7">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-400 mb-2">
-              <span>الخطوة {step} من ٤</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-400 mb-2">
+              <div className="flex items-center gap-2">
+                <span>الخطوة {step} من ٤</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-[11px] text-[#60A5FA]">
+                  <Clock className="w-3 h-3" />
+                  <span>الوقت التقديري: ~{estimatedMinutes} د</span>
+                </span>
+              </div>
               <span className="text-[#FFD54F]">
                 {step === 1 && 'نوع السيارة'}
                 {step === 2 && 'اختيار الخدمات'}

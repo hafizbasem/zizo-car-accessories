@@ -11,9 +11,12 @@ import {
   Gauge,
   Share2,
   Check,
+  MoveHorizontal,
 } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { KineticHeadline, MagneticButton } from './MotionPrimitives';
+import { AmbientMotionCanvas } from './AmbientMotionCanvas';
+import { triggerHaptic } from '../utils/haptics';
 
 type TintLevel = 0 | 30 | 50 | 70;
 type LedTheme = 'ice' | 'cobalt' | 'amber';
@@ -85,6 +88,25 @@ export function InteractiveCarHero() {
   const activeLed = LED_THEMES[led];
   const activeSeat = SEAT_COLORS[seat];
 
+  const stageDragStartX = useRef<number | null>(null);
+
+  const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    stageDragStartX.current = e.clientX;
+  };
+
+  const handleStagePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (stageDragStartX.current === null) return;
+    const dx = e.clientX - stageDragStartX.current;
+    stageDragStartX.current = null;
+    if (Math.abs(dx) > 42) {
+      const order: StudioView[] = ['front', 'side', 'cabin'];
+      const curIdx = order.indexOf(view);
+      const nextIdx = dx > 0 ? (curIdx + 1) % order.length : (curIdx - 1 + order.length) % order.length;
+      setView(order[nextIdx]);
+      triggerHaptic(12);
+    }
+  };
+
   const handleStagePointer = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -131,6 +153,7 @@ export function InteractiveCarHero() {
       ref={sectionRef}
       className="relative pt-20 pb-10 sm:pt-28 sm:pb-20 overflow-hidden studio-grid"
     >
+      <AmbientMotionCanvas />
       {/* Dynamic Atmospheric Glows synced to chosen LED color */}
       <motion.div
         animate={{ backgroundColor: activeLed.glow }}
@@ -247,7 +270,9 @@ export function InteractiveCarHero() {
             <div
               onPointerMove={handleStagePointer}
               onPointerLeave={resetStageTilt}
-              className="relative rounded-3xl glass-panel p-3.5 sm:p-6 overflow-hidden border border-white/10"
+              onPointerDown={handleStagePointerDown}
+              onPointerUp={handleStagePointerUp}
+              className="relative rounded-3xl glass-panel luxury-beam-border p-3.5 sm:p-6 overflow-hidden border border-white/10"
             >
               {/* Speed Streaks when Night Drive Mode is active */}
               {driveMode && (
@@ -272,7 +297,10 @@ export function InteractiveCarHero() {
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => setDriveMode((prev) => !prev)}
+                    onClick={() => {
+                      triggerHaptic(18);
+                      setDriveMode((prev) => !prev);
+                    }}
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-bold border transition-all min-h-[32px] ${
                       driveMode
                         ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
@@ -287,10 +315,10 @@ export function InteractiveCarHero() {
                     <motion.span
                       initial={{ opacity: 0, scale: 0.85 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#07080B]/80 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-bold text-emerald-300"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#07080B]/85 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-bold text-emerald-300"
                     >
-                      <Gauge className="w-3 h-3" />
-                      <span>١٢٠ كم/س</span>
+                      <Gauge className="w-3.5 h-3.5 animate-pulse" />
+                      <span>١٢٠ كم/س · ٤٢٠٠ RPM</span>
                     </motion.span>
                   )}
                 </div>
@@ -309,30 +337,39 @@ export function InteractiveCarHero() {
                 </div>
               </div>
 
-              {/* 3-Angle View Switcher Pills */}
-              <div className="relative z-10 flex items-center justify-center gap-1.5 mb-2">
-                {STUDIO_VIEWS.map((v) => {
-                  const active = view === v.id;
-                  return (
-                    <button
-                      key={v.id}
-                      type="button"
-                      onClick={() => setView(v.id)}
-                      className="relative rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors min-h-[34px]"
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="studioAnglePill"
-                          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                          className="absolute inset-0 rounded-full bg-white/15 border border-[#F5B700]/50"
-                        />
-                      )}
-                      <span className={`relative z-10 ${active ? 'text-[#FFD54F]' : 'text-slate-400'}`}>
-                        {v.label}
-                      </span>
-                    </button>
-                  );
-                })}
+              {/* 3-Angle View Switcher Pills + Swipe Hint */}
+              <div className="relative z-10 flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-center gap-1.5">
+                  {STUDIO_VIEWS.map((v) => {
+                    const active = view === v.id;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        onClick={() => {
+                          triggerHaptic(8);
+                          setView(v.id);
+                        }}
+                        className="relative rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors min-h-[34px]"
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="studioAnglePill"
+                            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                            className="absolute inset-0 rounded-full bg-white/15 border border-[#F5B700]/50"
+                          />
+                        )}
+                        <span className={`relative z-10 ${active ? 'text-[#FFD54F]' : 'text-slate-400'}`}>
+                          {v.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-400">
+                  <MoveHorizontal className="w-3.5 h-3.5 text-[#F5B700]" />
+                  <span>اسحب للتدوير</span>
+                </span>
               </div>
 
               {/* 3D Tiltable Multi-Angle SVG Car Stage */}
@@ -646,7 +683,10 @@ export function InteractiveCarHero() {
                       <button
                         key={opt.value}
                         type="button"
-                        onClick={() => setTint(opt.value)}
+                        onClick={() => {
+                          triggerHaptic(8);
+                          setTint(opt.value);
+                        }}
                         className={`relative rounded-xl py-2.5 px-1 text-[11px] sm:text-xs font-bold transition-all min-h-[40px] ${
                           tint === opt.value
                             ? 'bg-[#F5B700] text-[#07080B] shadow-[0_0_16px_rgba(245,183,0,0.45)]'
@@ -670,7 +710,10 @@ export function InteractiveCarHero() {
                         <button
                           key={key}
                           type="button"
-                          onClick={() => setLed(key)}
+                          onClick={() => {
+                            triggerHaptic(8);
+                            setLed(key);
+                          }}
                           className={`flex items-center justify-center gap-1 rounded-xl py-2.5 px-1.5 text-[10.5px] sm:text-[11px] whitespace-nowrap font-bold border transition-all min-h-[40px] ${
                             led === key
                               ? 'border-[#F5B700] bg-white/10 text-white'
@@ -696,7 +739,10 @@ export function InteractiveCarHero() {
                         <button
                           key={key}
                           type="button"
-                          onClick={() => setSeat(key)}
+                          onClick={() => {
+                            triggerHaptic(8);
+                            setSeat(key);
+                          }}
                           className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-2 text-[11px] font-bold border transition-all min-h-[40px] ${
                             seat === key
                               ? 'border-[#F5B700] bg-white/10 text-white'

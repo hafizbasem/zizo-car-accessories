@@ -152,11 +152,14 @@ export function BeforeAfterCompare() {
             </div>
           </div>
 
-          {/* Draggable Divider Line & Handle */}
+          {/* Draggable Divider Line & Handle with Live Telemetry Badge */}
           <div
             style={{ left: `${split}%` }}
             className="absolute inset-y-0 -translate-x-1/2 w-[3px] bg-gradient-to-b from-[#F5B700] via-white to-[#2563EB] shadow-[0_0_20px_rgba(245,183,0,0.9)] pointer-events-none"
           >
+            <div className="absolute top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#07080B]/90 border border-[#F5B700]/60 px-2.5 py-0.5 text-[10px] font-display font-bold text-[#FFD54F] whitespace-nowrap">
+              {Math.round(split)}%
+            </div>
             <motion.div
               animate={{ scale: dragging ? 1.15 : 1 }}
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-11 w-11 rounded-full bg-[#F5B700] text-[#07080B] flex items-center justify-center shadow-[0_0_24px_rgba(245,183,0,0.85)] border-2 border-white"

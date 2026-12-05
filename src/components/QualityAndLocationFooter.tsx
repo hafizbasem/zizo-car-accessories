@@ -11,14 +11,28 @@ import {
   CalendarCheck,
   Camera,
   ArrowUp,
+  LayoutGrid,
+  Sparkles,
+  X,
 } from 'lucide-react';
 import { BUSINESS, QUALITY_CHARTER } from '../data/business';
 import { getMakkahOpenStatus } from '../utils/hours';
 import { KineticHeadline } from './MotionPrimitives';
+import { triggerHaptic } from '../utils/haptics';
+
+const QUICK_SHEET_LINKS = [
+  { href: '#studio', label: 'الاستوديو ٣٦٠°' },
+  { href: '#services', label: 'الخدمات السبع' },
+  { href: '#compare', label: 'قبل وبعد' },
+  { href: '#catalog', label: 'كتالوج المنتجات' },
+  { href: '#booking', label: 'حاسبة الباقات والموعد' },
+  { href: '#location', label: 'الموقع وساعات العمل' },
+];
 
 export function QualityAndLocationFooter() {
   const status = getMakkahOpenStatus();
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 520);
@@ -249,34 +263,133 @@ export function QualityAndLocationFooter() {
         )}
       </AnimatePresence>
 
-      {/* Sticky Mobile Bottom Thumb Action Bar */}
+      {/* Mobile Native Bottom Sheet Quick Menu */}
+      <AnimatePresence>
+        {sheetOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSheetOpen(false)}
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:hidden"
+          >
+            <motion.div
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+              drag="y"
+              dragConstraints={{ top: 0, bottom: 240 }}
+              dragElastic={{ top: 0, bottom: 0.45 }}
+              onDragEnd={(_, info) => {
+                if (info.offset.y > 85) setSheetOpen(false);
+              }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full rounded-t-3xl glass-panel border-t border-[#F5B700]/35 p-5 pb-7 shadow-2xl"
+            >
+              <div className="mx-auto w-12 h-1.5 rounded-full bg-white/25 mb-4" />
+              <div className="flex items-center justify-between mb-4">
+                <div className="font-display font-extrabold text-base text-white">
+                  التنقل السريع — {BUSINESS.shortName}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSheetOpen(false)}
+                  aria-label="إغلاق القائمة السريعة"
+                  className="h-8 w-8 rounded-full bg-white/10 flex items-center justify-center text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 mb-4">
+                {QUICK_SHEET_LINKS.map((lnk) => (
+                  <a
+                    key={lnk.href}
+                    href={lnk.href}
+                    onClick={() => {
+                      triggerHaptic(8);
+                      setSheetOpen(false);
+                    }}
+                    className="rounded-2xl bg-white/[0.05] hover:bg-[#F5B700]/15 border border-white/10 px-3 py-3 text-xs font-bold text-slate-200 text-center min-h-[44px] flex items-center justify-center"
+                  >
+                    {lnk.label}
+                  </a>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 pt-3 border-t border-white/10">
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="rounded-xl bg-white/10 py-2.5 text-xs font-bold text-white flex items-center justify-center gap-1.5"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#F5B700]" />
+                  <span>اتصال</span>
+                </a>
+                <a
+                  href={BUSINESS.mapsDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl bg-white/10 py-2.5 text-xs font-bold text-white flex items-center justify-center gap-1.5"
+                >
+                  <Navigation className="w-3.5 h-3.5 text-[#60A5FA]" />
+                  <span>الخريطة</span>
+                </a>
+                <a
+                  href={BUSINESS.snapchatUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl bg-yellow-400/15 border border-yellow-400/30 py-2.5 text-xs font-bold text-yellow-300 flex items-center justify-center gap-1.5"
+                >
+                  <Camera className="w-3.5 h-3.5" />
+                  <span>سناب</span>
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Sticky Mobile Bottom Thumb Action Bar (4 Native App Tabs) */}
       <div className="fixed bottom-3 inset-x-3 z-40 sm:hidden">
-        <div className="rounded-2xl glass-panel border border-white/15 p-2 shadow-2xl grid grid-cols-3 gap-1.5">
+        <div className="rounded-2xl glass-panel border border-white/15 p-1.5 shadow-2xl grid grid-cols-4 gap-1">
           <a
             href="#booking"
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#F5B700] text-[#07080B] font-display font-extrabold text-xs py-2.5 min-h-[42px]"
+            onClick={() => triggerHaptic(10)}
+            className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#F5B700] text-[#07080B] font-display font-extrabold text-[11px] py-2 min-h-[44px]"
           >
             <CalendarCheck className="w-4 h-4" />
-            <span>احجز موعد</span>
+            <span>احجز</span>
+          </a>
+          <a
+            href="#services"
+            onClick={() => triggerHaptic(8)}
+            className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-white/[0.06] text-slate-200 font-bold text-[11px] py-2 min-h-[44px]"
+          >
+            <Sparkles className="w-4 h-4 text-[#FFD54F]" />
+            <span>الخدمات</span>
           </a>
           <a
             href={`https://wa.me/${BUSINESS.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-bold text-xs py-2.5 min-h-[42px]"
+            onClick={() => triggerHaptic(10)}
+            className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-bold text-[11px] py-2 min-h-[44px]"
           >
             <MessageCircle className="w-4 h-4" />
             <span>واتساب</span>
           </a>
-          <a
-            href={BUSINESS.mapsDirectionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-white/10 text-white font-bold text-xs py-2.5 min-h-[42px]"
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic(10);
+              setSheetOpen(true);
+            }}
+            className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-white/10 text-white font-bold text-[11px] py-2 min-h-[44px]"
           >
-            <Navigation className="w-4 h-4 text-[#FFD54F]" />
-            <span>الموقع</span>
-          </a>
+            <LayoutGrid className="w-4 h-4 text-[#60A5FA]" />
+            <span>القائمة</span>
+          </button>
         </div>
       </div>
     </>

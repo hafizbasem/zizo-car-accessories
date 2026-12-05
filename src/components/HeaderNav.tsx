@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, X, MapPin, CalendarCheck, Sparkles } from 'lucide-react';
+import { Menu, X, MapPin, CalendarCheck, Sparkles, Phone } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { getMakkahOpenStatus } from '../utils/hours';
+import { triggerHaptic } from '../utils/haptics';
 
 const NAV_LINKS = [
   { href: '#studio', label: 'الاستوديو التفاعلي' },
@@ -29,12 +30,12 @@ export function HeaderNav() {
   }, []);
 
   return (
-    <header className="fixed top-2 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+    <header className="fixed top-0 inset-x-0 z-40 pt-[3px] bg-gradient-to-b from-[#07080B] via-[#07080B]/85 to-transparent px-2.5 sm:px-6 pointer-events-none">
       <div
-        className={`mx-auto max-w-6xl rounded-2xl transition-all duration-300 pointer-events-auto ${
+        className={`mx-auto max-w-6xl rounded-b-2xl rounded-t-xl transition-all duration-300 pointer-events-auto border ${
           scrolled
-            ? 'glass-panel py-2.5 px-3.5 sm:px-5 shadow-2xl'
-            : 'bg-[#07080B]/60 backdrop-blur-md border border-white/10 py-2.5 px-3.5 sm:px-5'
+            ? 'bg-[#090B12]/95 backdrop-blur-xl border-white/15 py-2 px-3.5 sm:px-5 shadow-[0_14px_34px_rgba(0,0,0,0.85)]'
+            : 'bg-[#090B12]/90 backdrop-blur-lg border-white/10 py-2 px-3.5 sm:px-5'
         }`}
       >
         <div className="flex items-center justify-between gap-2">
@@ -47,7 +48,7 @@ export function HeaderNav() {
               <div className="font-display font-extrabold text-sm sm:text-base text-white leading-tight">
                 {BUSINESS.name}
               </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+              <div className="flex items-center gap-1.5 text-[11px] text-slate-300">
                 <span
                   className={`inline-block h-1.5 w-1.5 rounded-full ${
                     status.isOpen
@@ -89,23 +90,35 @@ export function HeaderNav() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="الموقع على خرائط قوقل"
-              className="hidden sm:inline-flex items-center justify-center h-9 w-9 rounded-xl border border-white/10 bg-white/5 text-slate-200 hover:border-[#F5B700]/40 hover:text-[#FFD54F] transition-colors"
+              className="hidden sm:inline-flex items-center justify-center h-10 w-10 rounded-xl border border-white/10 bg-white/5 text-slate-200 hover:border-[#F5B700]/40 hover:text-[#FFD54F] transition-colors"
             >
               <MapPin className="w-4 h-4" />
             </a>
 
+            {/* Mobile: Direct 1-Tap Call (replaces redundant top menu since bottom dock has القائمة) */}
+            <a
+              href={BUSINESS.phoneHref}
+              onClick={() => triggerHaptic(10)}
+              aria-label="اتصال مباشر بالمتجر"
+              className="sm:hidden inline-flex items-center gap-1.5 rounded-xl border border-[#F5B700]/35 bg-[#F5B700]/10 text-[#FFD54F] font-bold text-xs px-3 min-h-[44px]"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span>اتصل</span>
+            </a>
+
+            {/* Tablet-only Dropdown Toggle */}
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
-              className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl border border-white/10 bg-white/5 text-white hover:border-[#F5B700]/40 transition-colors"
+              className="hidden sm:inline-flex lg:hidden items-center justify-center h-11 w-11 rounded-xl border border-white/10 bg-white/5 text-white hover:border-[#F5B700]/40 transition-colors"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Drawer */}
+        {/* Tablet Dropdown Drawer */}
         <AnimatePresence>
           {menuOpen && (
             <motion.div
@@ -113,9 +126,9 @@ export function HeaderNav() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:hidden overflow-hidden"
+              className="hidden sm:block lg:hidden overflow-hidden"
             >
-              <div className="pt-3 mt-3 border-t border-white/10 grid grid-cols-2 gap-2">
+              <div className="pt-3 mt-3 border-t border-white/10 grid grid-cols-3 gap-2">
                 {NAV_LINKS.map((link) => (
                   <a
                     key={link.href}

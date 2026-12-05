@@ -80,7 +80,7 @@ export function QualityAndLocationFooter() {
       </section>
 
       {/* Makkah Location & Contact Section */}
-      <section id="location" className="py-16 sm:py-24 px-4 sm:px-6 pb-28 sm:pb-24">
+      <section id="location" className="scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 pb-28 sm:pb-24">
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Business Details Card */}
@@ -256,7 +256,7 @@ export function QualityAndLocationFooter() {
             whileTap={{ scale: 0.92 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="العودة للأعلى"
-            className="fixed bottom-20 sm:bottom-6 left-4 z-40 h-11 w-11 rounded-full glass-panel border border-[#F5B700]/40 text-[#FFD54F] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.6)]"
+            className="fixed bottom-20 sm:bottom-6 left-3.5 z-40 h-11 w-11 rounded-full bg-[#090B12]/95 backdrop-blur-xl border border-[#F5B700]/55 text-[#FFD54F] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.8)]"
           >
             <ArrowUp className="w-5 h-5" />
           </motion.button>
@@ -350,9 +350,9 @@ export function QualityAndLocationFooter() {
         )}
       </AnimatePresence>
 
-      {/* Sticky Mobile Bottom Thumb Action Bar (4 Native App Tabs) */}
-      <div className="fixed bottom-3 inset-x-3 z-40 sm:hidden">
-        <div className="rounded-2xl glass-panel border border-white/15 p-1.5 shadow-2xl grid grid-cols-4 gap-1">
+      {/* Sticky Mobile Bottom Thumb Action Bar (Opaque Glass — Zero Bleed-Through) */}
+      <div className="fixed bottom-2.5 inset-x-2.5 z-40 sm:hidden">
+        <div className="rounded-2xl bg-[#090B12]/95 backdrop-blur-xl border border-white/15 p-1.5 shadow-[0_-10px_35px_rgba(0,0,0,0.85)] grid grid-cols-4 gap-1">
           <a
             href="#booking"
             onClick={() => triggerHaptic(10)}

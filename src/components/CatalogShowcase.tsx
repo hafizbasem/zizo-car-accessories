@@ -111,7 +111,7 @@ export function CatalogShowcase() {
       : CATALOG_ITEMS.filter((item) => item.category === selectedCategory);
 
   return (
-    <section id="catalog" className="py-14 sm:py-24 px-4 sm:px-6 relative">
+    <section id="catalog" className="scroll-mt-24 py-14 sm:py-24 px-4 sm:px-6 relative">
       <div className="mx-auto max-w-6xl">
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#F5B700]/10 border border-[#F5B700]/30 px-3.5 py-1 text-xs font-bold text-[#FFD54F] mb-3">
@@ -126,33 +126,36 @@ export function CatalogShowcase() {
           </p>
         </div>
 
-        {/* Animated Category Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
-          {CATEGORIES.map((cat) => {
-            const active = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => {
-                  triggerHaptic(8);
-                  setSelectedCategory(cat);
-                }}
-                className="relative shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-colors min-h-[38px]"
-              >
-                {active && (
-                  <motion.span
-                    layoutId="catalogTabPill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 rounded-full bg-[#F5B700] shadow-[0_0_20px_rgba(245,183,0,0.45)]"
-                  />
-                )}
-                <span className={`relative z-10 ${active ? 'text-[#07080B]' : 'text-slate-300'}`}>
-                  {cat}
-                </span>
-              </button>
-            );
-          })}
+        {/* Animated Category Filter Tabs with Scroll Edge Affordance */}
+        <div className="relative mb-6">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#07080B] to-transparent z-10 sm:hidden" />
+          <div className="flex items-center gap-2 overflow-x-auto pb-3 pl-8 sm:pl-0 no-scrollbar">
+            {CATEGORIES.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic(8);
+                    setSelectedCategory(cat);
+                  }}
+                  className="relative shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-colors min-h-[44px]"
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="catalogTabPill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                      className="absolute inset-0 rounded-full bg-[#F5B700] shadow-[0_0_20px_rgba(245,183,0,0.45)]"
+                    />
+                  )}
+                  <span className={`relative z-10 ${active ? 'text-[#07080B]' : 'text-slate-300'}`}>
+                    {cat}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Product Grid */}
@@ -242,9 +245,9 @@ export function CatalogShowcase() {
                   type="button"
                   onClick={() => setActiveProduct(null)}
                   aria-label="إغلاق النافذة"
-                  className="h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0"
+                  className="h-11 w-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 

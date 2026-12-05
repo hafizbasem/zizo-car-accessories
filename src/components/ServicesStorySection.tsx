@@ -183,7 +183,7 @@ export function ServicesStorySection({
           <a
             href="#booking"
             onClick={() => onSelectService(service.title)}
-            className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-[#F5B700] text-white hover:text-[#07080B] font-bold text-xs px-3.5 py-2.5 transition-colors min-h-[40px]"
+            className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-[#F5B700] text-white hover:text-[#07080B] font-bold text-xs px-3.5 py-2.5 transition-colors min-h-[44px]"
           >
             <span>اطلب الخدمة</span>
             <ArrowUpLeft className="w-3.5 h-3.5 shrink-0" />
@@ -194,7 +194,11 @@ export function ServicesStorySection({
   };
 
   return (
-    <section id="services" ref={containerRef} className="relative py-12 sm:py-22 px-4 sm:px-6">
+    <section
+      id="services"
+      ref={containerRef}
+      className="scroll-mt-24 relative py-12 sm:py-22 px-4 sm:px-6"
+    >
       <div className="mx-auto max-w-6xl">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-12">
@@ -230,26 +234,29 @@ export function ServicesStorySection({
             </button>
           </div>
 
-          {/* Mobile Pills */}
+          {/* Mobile Pills with Left-Edge Scroll Fade Mask */}
           {!showAllMobile && (
-            <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-2 no-scrollbar">
-              {SERVICES.map((srv, idx) => {
-                const selected = activeIndex === idx;
-                return (
-                  <button
-                    key={srv.id}
-                    type="button"
-                    onClick={() => jumpToMobileCard(idx)}
-                    className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold border transition-all min-h-[36px] ${
-                      selected
-                        ? 'bg-[#F5B700] text-[#07080B] border-[#F5B700] shadow-[0_0_15px_rgba(245,183,0,0.4)]'
-                        : 'bg-white/[0.04] text-slate-300 border-white/10'
-                    }`}
-                  >
-                    {srv.title}
-                  </button>
-                );
-              })}
+            <div className="relative mb-2">
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#07080B] to-transparent z-10" />
+              <div className="flex items-center gap-2 overflow-x-auto pb-3 pl-8 no-scrollbar">
+                {SERVICES.map((srv, idx) => {
+                  const selected = activeIndex === idx;
+                  return (
+                    <button
+                      key={srv.id}
+                      type="button"
+                      onClick={() => jumpToMobileCard(idx)}
+                      className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold border transition-all min-h-[40px] ${
+                        selected
+                          ? 'bg-[#F5B700] text-[#07080B] border-[#F5B700] shadow-[0_0_15px_rgba(245,183,0,0.4)]'
+                          : 'bg-white/[0.04] text-slate-300 border-white/10'
+                      }`}
+                    >
+                      {srv.title}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
 
@@ -267,29 +274,33 @@ export function ServicesStorySection({
                 {SERVICES.map((service, idx) => renderCard(service, idx, true))}
               </div>
 
-              {/* Mobile Carousel Dots & Arrows */}
+              {/* Mobile Carousel Dots & 44px Arrows */}
               <div className="mt-2 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => jumpToMobileCard(activeIndex - 1)}
                   disabled={activeIndex === 0}
                   aria-label="الخدمة السابقة"
-                  className="h-9 w-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white disabled:opacity-30"
+                  className="h-11 w-11 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white disabled:opacity-30 shrink-0"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-5 h-5" />
                 </button>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-0.5">
                   {SERVICES.map((srv, idx) => (
                     <button
                       key={srv.id}
                       type="button"
                       aria-label={srv.title}
                       onClick={() => jumpToMobileCard(idx)}
-                      className={`h-2 rounded-full transition-all ${
-                        activeIndex === idx ? 'w-6 bg-[#F5B700]' : 'w-2 bg-white/20'
-                      }`}
-                    />
+                      className="p-1.5 flex items-center justify-center min-h-[36px]"
+                    >
+                      <span
+                        className={`block h-2 rounded-full transition-all ${
+                          activeIndex === idx ? 'w-6 bg-[#F5B700]' : 'w-2 bg-white/25'
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
 
@@ -298,9 +309,9 @@ export function ServicesStorySection({
                   onClick={() => jumpToMobileCard(activeIndex + 1)}
                   disabled={activeIndex === SERVICES.length - 1}
                   aria-label="الخدمة التالية"
-                  className="h-9 w-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white disabled:opacity-30"
+                  className="h-11 w-11 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white disabled:opacity-30 shrink-0"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-5 h-5" />
                 </button>
               </div>
             </>

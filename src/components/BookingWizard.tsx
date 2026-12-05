@@ -92,7 +92,7 @@ export function BookingWizard({ preselectedService }: { preselectedService: stri
   )}`;
 
   return (
-    <section id="booking" className="py-16 sm:py-24 px-4 sm:px-6 relative">
+    <section id="booking" className="scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 relative">
       <div className="mx-auto max-w-4xl">
         <div className="text-center mb-8 sm:mb-12">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#F5B700]/15 border border-[#F5B700]/30 px-3.5 py-1 text-xs font-bold text-[#FFD54F] mb-3">
@@ -189,7 +189,7 @@ export function BookingWizard({ preselectedService }: { preselectedService: stri
                     value={carModel}
                     onChange={(e) => setCarModel(e.target.value)}
                     placeholder="اكتب نوع وموديل سيارتك..."
-                    className="w-full rounded-2xl bg-[#07080B]/80 border border-white/15 focus:border-[#F5B700] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors"
+                    className="w-full rounded-2xl bg-[#0B0E16] border border-white/25 focus:border-[#F5B700] px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none transition-colors min-h-[48px]"
                   />
                 </div>
               </motion.div>
@@ -335,7 +335,7 @@ export function BookingWizard({ preselectedService }: { preselectedService: stri
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="أدخل اسمك لتأكيد الحجز..."
-                    className="w-full rounded-2xl bg-[#07080B]/80 border border-white/15 focus:border-[#F5B700] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors"
+                    className="w-full rounded-2xl bg-[#0B0E16] border border-white/25 focus:border-[#F5B700] px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none transition-colors min-h-[48px]"
                   />
                 </div>
 

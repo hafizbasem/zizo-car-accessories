@@ -151,7 +151,7 @@ export function InteractiveCarHero() {
     <section
       id="studio"
       ref={sectionRef}
-      className="relative pt-20 pb-10 sm:pt-28 sm:pb-20 overflow-hidden studio-grid"
+      className="scroll-mt-24 relative pt-20 pb-10 sm:pt-28 sm:pb-20 overflow-hidden studio-grid"
     >
       <AmbientMotionCanvas />
       {/* Dynamic Atmospheric Glows synced to chosen LED color */}
@@ -292,39 +292,26 @@ export function InteractiveCarHero() {
               {/* Animated Scan Beam */}
               <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#F5B700]/10 to-transparent animate-scan-beam" />
 
-              {/* Top Studio Telemetry Header + Drive Mode Button */}
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-3 relative z-10">
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      triggerHaptic(18);
-                      setDriveMode((prev) => !prev);
-                    }}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-bold border transition-all min-h-[32px] ${
-                      driveMode
-                        ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
-                        : 'bg-white/5 border-white/15 text-slate-200 hover:border-[#F5B700]/45'
-                    }`}
-                  >
-                    <Power className="w-3.5 h-3.5" />
-                    <span>{driveMode ? 'إيقاف التشغيل' : 'تشغيل المحرك'}</span>
-                  </button>
+              {/* Top Studio Telemetry Header (Strictly 2 balanced pills — never wraps!) */}
+              <div className="flex items-center justify-between gap-2 text-xs mb-3 relative z-10">
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic(18);
+                    setDriveMode((prev) => !prev);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-bold border transition-all min-h-[44px] whitespace-nowrap ${
+                    driveMode
+                      ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
+                      : 'bg-white/5 border-white/15 text-slate-200 hover:border-[#F5B700]/45'
+                  }`}
+                >
+                  <Power className="w-3.5 h-3.5 shrink-0" />
+                  <span>{driveMode ? 'إيقاف التشغيل' : 'تشغيل المحرك'}</span>
+                </button>
 
-                  {driveMode && (
-                    <motion.span
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#07080B]/85 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-bold text-emerald-300"
-                    >
-                      <Gauge className="w-3.5 h-3.5 animate-pulse" />
-                      <span>١٢٠ كم/س · ٤٢٠٠ RPM</span>
-                    </motion.span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-1.5 rounded-full bg-[#07080B]/70 border border-white/10 px-3 py-1.5">
-                  <Sun className="w-3.5 h-3.5 text-[#F5B700]" />
+                <div className="flex items-center gap-1.5 rounded-full bg-[#07080B]/75 border border-white/10 px-3.5 py-2 min-h-[44px] whitespace-nowrap">
+                  <Sun className="w-3.5 h-3.5 text-[#F5B700] shrink-0" />
                   <span className="text-slate-400">العزل:</span>
                   <motion.span
                     key={activeTint.heatReject}
@@ -339,7 +326,7 @@ export function InteractiveCarHero() {
 
               {/* 3-Angle View Switcher Pills + Swipe Hint */}
               <div className="relative z-10 flex items-center justify-between gap-2 mb-2">
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 w-full sm:w-auto justify-center">
                   {STUDIO_VIEWS.map((v) => {
                     const active = view === v.id;
                     return (
@@ -350,7 +337,7 @@ export function InteractiveCarHero() {
                           triggerHaptic(8);
                           setView(v.id);
                         }}
-                        className="relative rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors min-h-[34px]"
+                        className="relative flex-1 sm:flex-none rounded-full px-3.5 py-2 text-xs font-bold transition-colors min-h-[44px]"
                       >
                         {active && (
                           <motion.span
@@ -366,7 +353,7 @@ export function InteractiveCarHero() {
                     );
                   })}
                 </div>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-400">
+                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-400 whitespace-nowrap">
                   <MoveHorizontal className="w-3.5 h-3.5 text-[#F5B700]" />
                   <span>اسحب للتدوير</span>
                 </span>
@@ -387,6 +374,17 @@ export function InteractiveCarHero() {
                 style={{ transformPerspective: 900 }}
                 className="relative py-3 sm:py-5 select-none"
               >
+                {/* Floating Speed & RPM HUD inside Car Stage */}
+                {driveMode && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="absolute top-1 left-1 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#07080B]/90 border border-emerald-500/45 px-2.5 py-1 text-[11px] font-bold text-emerald-300 shadow-lg"
+                  >
+                    <Gauge className="w-3.5 h-3.5 animate-pulse" />
+                    <span>١٢٠ كم/س · ٤٢٠٠ RPM</span>
+                  </motion.div>
+                )}
                 <motion.div
                   animate={{
                     background: `radial-gradient(ellipse at center, ${activeLed.glow} 0%, rgba(7,8,11,0) 70%)`,
@@ -687,7 +685,7 @@ export function InteractiveCarHero() {
                           triggerHaptic(8);
                           setTint(opt.value);
                         }}
-                        className={`relative rounded-xl py-2.5 px-1 text-[11px] sm:text-xs font-bold transition-all min-h-[40px] ${
+                        className={`relative rounded-xl py-2.5 px-1 text-[11px] sm:text-xs font-bold transition-all min-h-[44px] ${
                           tint === opt.value
                             ? 'bg-[#F5B700] text-[#07080B] shadow-[0_0_16px_rgba(245,183,0,0.45)]'
                             : 'bg-white/[0.04] text-slate-300 hover:bg-white/10 border border-white/5'
@@ -714,7 +712,7 @@ export function InteractiveCarHero() {
                             triggerHaptic(8);
                             setLed(key);
                           }}
-                          className={`flex items-center justify-center gap-1 rounded-xl py-2.5 px-1.5 text-[10.5px] sm:text-[11px] whitespace-nowrap font-bold border transition-all min-h-[40px] ${
+                          className={`flex items-center justify-center gap-1 rounded-xl py-2.5 px-1.5 text-[10.5px] sm:text-[11px] whitespace-nowrap font-bold border transition-all min-h-[44px] ${
                             led === key
                               ? 'border-[#F5B700] bg-white/10 text-white'
                               : 'border-white/5 bg-white/[0.03] text-slate-400 hover:text-white'
@@ -743,7 +741,7 @@ export function InteractiveCarHero() {
                             triggerHaptic(8);
                             setSeat(key);
                           }}
-                          className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-2 text-[11px] font-bold border transition-all min-h-[40px] ${
+                          className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-2 text-[11px] font-bold border transition-all min-h-[44px] ${
                             seat === key
                               ? 'border-[#F5B700] bg-white/10 text-white'
                               : 'border-white/5 bg-white/[0.03] text-slate-400 hover:text-white'

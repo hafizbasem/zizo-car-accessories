@@ -105,10 +105,10 @@ export function MakkahHeatAndMatcher({
           {/* Card 1: Makkah Thermal Calculator */}
           <div className="lg:col-span-6 rounded-3xl glass-panel border border-white/15 p-5 sm:p-6 flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <h3 className="font-display text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <h3 className="font-display text-base sm:text-xl font-extrabold text-white flex items-center gap-2 whitespace-nowrap">
                   <ThermometerSun className="w-5 h-5 text-[#F5B700] shrink-0" />
-                  <span>حاسبة حرارة المقصورة</span>
+                  <span>حاسبة الحرارة</span>
                 </h3>
                 <span className="whitespace-nowrap shrink-0 rounded-full bg-[#F5B700]/15 text-[#FFD54F] px-3 py-1 text-xs font-bold">
                   حرارة الخارج: {outsideTemp}°م
@@ -121,7 +121,7 @@ export function MakkahHeatAndMatcher({
                   htmlFor="makkah-temp-range"
                   className="flex items-center justify-between text-xs text-slate-300 mb-2"
                 >
-                  <span>حرّك المؤشر حسب درجة الحرارة في مكة:</span>
+                  <span>درجة الحرارة المتوقعة في مكة:</span>
                   <span className="font-bold text-orange-300">{outsideTemp}° مئوية</span>
                 </label>
                 <input
@@ -131,12 +131,12 @@ export function MakkahHeatAndMatcher({
                   max={50}
                   value={outsideTemp}
                   onChange={(e) => setOutsideTemp(Number(e.target.value))}
-                  className="w-full accent-[#F5B700] cursor-pointer h-2 rounded-lg bg-white/10"
+                  className="w-full accent-[#F5B700] cursor-pointer h-3 rounded-lg bg-white/10"
                 />
-                <div className="flex justify-between text-[11px] text-slate-500 mt-1">
+                <div className="flex justify-between text-[11px] text-slate-400 mt-1.5 px-0.5">
                   <span>٣٦°م</span>
                   <span>٤٣°م</span>
-                  <span>٥٠°م (ذروة الصيف)</span>
+                  <span>٥٠°م (الذروة)</span>
                 </div>
               </div>
 
@@ -223,7 +223,7 @@ export function MakkahHeatAndMatcher({
                       key={diag.id}
                       type="button"
                       onClick={() => setSelectedDiag(diag.id)}
-                      className={`rounded-full px-3.5 py-2 text-xs font-bold border transition-all min-h-[38px] ${
+                      className={`rounded-full px-3.5 py-2 text-xs font-bold border transition-all min-h-[44px] ${
                         active
                           ? 'bg-[#2563EB] text-white border-[#60A5FA] shadow-[0_0_18px_rgba(37,99,235,0.45)]'
                           : 'bg-white/[0.04] text-slate-300 border-white/10 hover:border-white/25'
